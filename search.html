@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Поиск | AMNESIA</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔍</text></svg>">
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap");
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#050505;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;font-family:"Montserrat",sans-serif;background:radial-gradient(ellipse at center,#0d0d0d 0%,#000 70%);overflow:hidden}
+.particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.particle{position:absolute;width:2px;height:2px;background:#0ff;border-radius:50%;box-shadow:0 0 6px #0ff,0 0 12px #0ff;animation:float linear infinite;opacity:0}
+@keyframes float{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:0.8}90%{opacity:0.2}100%{transform:translateY(-10vh) scale(1.5);opacity:0}}
+.container{z-index:1;width:100%;max-width:420px;animation:fadeIn 1s ease}
+@keyframes fadeIn{0%{opacity:0;transform:translateY(20px)}100%{opacity:1;transform:translateY(0)}}
+.top-text{text-align:center;color:rgba(255,255,255,0.35);font-size:11px;font-weight:300;letter-spacing:3px;margin-bottom:40px;font-style:italic}
+.search-box{position:relative;margin-bottom:20px}
+.search-box input{width:100%;padding:16px 20px 16px 50px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.15);border-radius:14px;color:#fff;font-size:15px;font-family:"Montserrat",sans-serif;letter-spacing:1px;outline:none;transition:all 0.4s ease;backdrop-filter:blur(10px)}
+.search-box input:focus{border-color:rgba(0,255,255,0.6);box-shadow:0 0 20px rgba(0,255,255,0.15),0 0 40px rgba(0,255,255,0.05);background:rgba(255,255,255,0.06)}
+.search-box input::placeholder{color:rgba(255,255,255,0.25);font-weight:300}
+.search-box .icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:20px;opacity:0.5}
+.hint{color:rgba(255,255,255,0.25);font-size:10px;letter-spacing:1px;text-align:center;margin-top:12px;font-weight:300}
+.btn{display:block;width:100%;padding:16px;border-radius:14px;text-align:center;text-decoration:none;font-weight:700;font-size:15px;letter-spacing:3px;transition:all 0.4s ease;color:#fff;backdrop-filter:blur(10px);background:rgba(0,0,0,0.7);border:1px solid rgba(0,255,255,0.5);box-shadow:0 0 15px rgba(0,255,255,0.2),0 0 30px rgba(0,255,255,0.1);cursor:pointer;font-family:"Montserrat",sans-serif;margin-top:16px}
+.btn:hover{border-color:#0ff;box-shadow:0 0 25px rgba(0,255,255,0.5),0 0 50px rgba(0,255,255,0.25)}
+.btn:active{transform:scale(0.96)}
+.back-link{position:fixed;bottom:30px;text-align:center;z-index:1}
+.back-link a{color:rgba(255,255,255,0.3);text-decoration:none;font-size:11px;letter-spacing:2px;transition:all 0.3s}
+.back-link a:hover{color:#fff;text-shadow:0 0 10px rgba(0,255,255,0.3)}
+.glow-line{width:80px;height:1px;background:linear-gradient(90deg,transparent,rgba(0,255,255,0.5),transparent);margin:0 auto 30px;box-shadow:0 0 8px rgba(0,255,255,0.3)}
+</style>
+</head>
+<body>
+<div class="particles" id="particles"></div>
+<div class="container">
+<div class="glow-line"></div>
+<p class="top-text">вы забыли, но мы напомним</p>
+<div class="search-box">
+<span class="icon">📱</span>
+<input type="tel" id="phoneInput" placeholder="Введите номер телефона">
+</div>
+<p class="hint">Пример: +7 (900) 123-45-67</p>
+<button class="btn" onclick="search()">ПОИСК</button>
+</div>
+<div class="back-link">
+<a href="index.html">← НА ГЛАВНУЮ</a>
+</div>
+<script>
+const p=document.getElementById("particles");
+for(let i=0;i<25;i++){
+let d=document.createElement("div");
+d.className="particle";
+d.style.left=Math.random()*100+"%";
+d.style.animationDuration=5+Math.random()*10+"s";
+d.style.animationDelay=Math.random()*8+"s";
+d.style.width=1+Math.random()*2+"px";
+d.style.height=d.style.width;
+p.appendChild(d);
+}
+function search(){
+const phone = document.getElementById("phoneInput").value;
+if(phone.length < 10){
+alert("Введите номер телефона");
+return;
+}
+alert("Поиск по номеру: " + phone + "\n\nФункция в разработке");
+}
+</script>
+</body>
+</html>
